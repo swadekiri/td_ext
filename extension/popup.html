@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDX AI Assistant Settings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      color: #1a1a2e;
+      background: #f8f9fa;
+      width: 380px;
+      padding: 16px;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    header h1 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .badge {
+      background: #4f46e5;
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 4px;
+      color: #374151;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 13px;
+      background: #fff;
+      margin-bottom: 12px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #fff;
+      margin-bottom: 8px;
+      outline: none;
+      font-family: 'SF Mono', Menlo, Consolas, monospace;
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+    }
+
+    details {
+      margin-bottom: 12px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #374151;
+      padding: 4px 0;
+      user-select: none;
+    }
+    details summary:hover { color: #4f46e5; }
+    details[open] { padding-bottom: 10px; }
+
+    .button-row { display: flex; gap: 8px; margin-top: 4px; }
+
+    button {
+      flex: 1;
+      border: none;
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    button#save     { background: #4f46e5; color: #fff; }
+    button#save:hover    { background: #4338ca; }
+    button#reset    { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    button#reset:hover   { background: #fecaca; }
+
+    #status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #059669;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: -8px;
+      margin-bottom: 12px;
+    }
+    .var-list {
+      font-size: 11px;
+      color: #6b7280;
+      margin: 0 0 8px 0;
+      font-family: 'SF Mono', Menlo, Consolas, monospace;
+    }
+    .var-list code {
+      background: #eef2ff;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #4338ca;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span>✨</span>
+    <h1>TDX AI Assistant</h1>
+    <span class="badge">v1.3</span>
+  </header>
+
+  <label for="backendUrl">Backend URL</label>
+  <input type="text" id="backendUrl" placeholder="https://byuh-ai.triplejitservices.online" />
+  <p class="hint">Your Cloudflare Tunnel or local backend (no trailing slash)</p>
+
+  <label for="tone">Default Tone</label>
+  <select id="tone">
+    <option value="all">Show all 3 variations</option>
+    <option value="professional">Professional &amp; Formal only</option>
+    <option value="technical">Technical &amp; Detailed only</option>
+    <option value="friendly">Friendly &amp; Concise only</option>
+  </select>
+
+  <div style="margin-bottom: 15px;">
+    <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px;">
+    </label>
+    <input type="text" id="customHotkey" readonly 
+          placeholder="Click here, then press keys" 
+          style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; background: #fff; margin-bottom: 12px;">
+  </div>
+
+  <label for="role">Your Role (for AI context)</label>
+  <input type="text" id="role" placeholder="Student ITO CSR Technical Consultant" />
+
+  <details>
+  <summary>Advanced — Custom Prompts</summary>
+  <p class="hint" style="margin-top: 8px;">
+    Choose whether to use built-in defaults or activate your custom prompts.
+  </p>
+
+  <!-- 🚀 ADD THIS DROPDOWN SELECTOR -->
+  <label for="promptMode">Prompt Configuration</label>
+  <select id="promptMode" style="margin-bottom: 12px;">
+    <option value="default">Use Built-in BYU-Hawaii Defaults</option>
+    <option value="custom">Use Custom Overrides Below</option>
+  </select>
+
+  <p class="var-list">
+    Variables: <code>${ticketTitle}</code> <code>${userDraft}</code> <code>${incidentRef}</code>
+  </p>
+
+  <label for="customSystemPrompt">Custom System Prompt</label>
+  <textarea id="customSystemPrompt" rows="6"
+    placeholder="Leave blank to use the BYU-Hawaii OIT default."></textarea>
+
+  <label for="customUserPrompt">Custom User Prompt</label>
+  <textarea id="customUserPrompt" rows="6"
+    placeholder="Leave blank to use the default. Use ${ticketTitle}, ${userDraft}, ${incidentRef} where needed."></textarea>
+</details>
+
+  <div class="button-row">
+    <button id="save">Save Settings</button>
+    <button id="reset" type="button">Reset to Defaults</button>
+  </div>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

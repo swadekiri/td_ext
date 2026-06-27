@@ -1,0 +1,5 @@
+/* Minimal host-page styles — the suggestion UI lives in Shadow DOM */
+.tdx-ai-anchor {
+  position: relative;
+  display: inline-block;
+}

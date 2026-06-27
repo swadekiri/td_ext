@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- Subtle gradient for a modern tech feel -->
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d5a" />
+      <stop offset="100%" stop-color="#b31424" />
+    </linearGradient>
+  </defs>
+
+  <!-- Hexagonal Tech Badge Base -->
+  <polygon points="64,8 116,38 116,98 64,120 12,98 12,38" 
+           fill="url(#crimsonGrad)" 
+           stroke="#ffffff" 
+           stroke-width="4" 
+           stroke-linejoin="round"/>
+
+  <!-- Minimalist Palm / Network Node Motif (BYUH Reference) -->
+  <g opacity="0.25">
+    <!-- Trunk Line -->
+    <line x1="64" y1="100" x2="64" y2="50" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <!-- Branch Lines -->
+    <line x1="64" y1="75" x2="36" y2="55" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <line x1="64" y1="75" x2="92" y2="55" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <line x1="64" y1="60" x2="40" y2="35" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <line x1="64" y1="60" x2="88" y2="35" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    
+    <!-- Network Dots -->
+    <circle cx="64" cy="50" r="5" fill="#ffffff"/>
+    <circle cx="36" cy="55" r="4" fill="#ffffff"/>
+    <circle cx="92" cy="55" r="4" fill="#ffffff"/>
+    <circle cx="40" cy="35" r="4" fill="#ffffff"/>
+    <circle cx="88" cy="35" r="4" fill="#ffffff"/>
+  </g>
+
+  <!-- Clean, High-Contrast Typography Centerpiece -->
+  <text x="64" y="74" 
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="34" 
+        font-weight="900" 
+        fill="#ffffff" 
+        text-anchor="middle" 
+        letter-spacing="1">AI</text>
+
+  <!-- Tiny Assistant Spark -->
+  <path d="M90,32 C90,40 90,40 98,40 C90,40 90,40 90,48 C90,40 90,40 82,40 C90,40 90,40 90,32 Z" 
+        fill="#ffffff"/>
+</svg>
